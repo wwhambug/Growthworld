@@ -1070,6 +1070,13 @@ window.__GAME = {
     saveNow();
     return state.level;
   },
+  hurt(n) {
+    hurtPlayer(Number(n) || 0);
+    return { hp: Math.round(state.hp), dead };
+  },
+  deadInfo() {
+    return { dead, deathShown: ui.death.classList.contains('show'), respawnIn: +(respawnAt - nowSec).toFixed(1) };
+  },
   setAction(on) {
     input.action = !!on;
     return input.action;
